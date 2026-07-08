@@ -1,0 +1,6 @@
+region,pearson_r,spearman_r,gap,sign,n_months
+Colombia,-0.521,-0.521,0.0,NEG,312
+Brazil-Sul,0.272,0.176,0.096,POS,312
+Brazil-Sudeste,0.069,0.04,0.029,POS,312
+Brazil-Norte,-0.211,-0.186,0.025,NEG,312
+Brazil-Nordeste,-0.157,-0.169,0.013,NEG,312

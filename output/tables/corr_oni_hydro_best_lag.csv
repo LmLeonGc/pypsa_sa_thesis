@@ -1,0 +1,6 @@
+region,best_lag_months,r_at_best,r_at_lag0,gain_vs_lag0,pico_en_borde
+Colombia,2,-0.592,-0.521,0.071,no
+Brazil-Sul,1,0.284,0.272,0.012,no
+Brazil-Sudeste,8,-0.172,0.069,0.103,no
+Brazil-Norte,9,-0.348,-0.211,0.137,SÍ (revisar)
+Brazil-Nordeste,9,-0.219,-0.157,0.062,SÍ (revisar)
