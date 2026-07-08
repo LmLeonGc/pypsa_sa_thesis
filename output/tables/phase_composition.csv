@@ -1,0 +1,16 @@
+region,phase,n,mean,median,p10,p90,min
+Colombia,El Nino,75,78.7,77.6,56.1,104.6,45.6
+Colombia,Neutral,144,95.3,92.7,75.1,118.8,58.2
+Colombia,La Nina,91,119.1,115.6,84.0,152.6,65.1
+Brazil-Sul,El Nino,75,136.9,119.0,59.2,223.8,15.5
+Brazil-Sul,Neutral,144,101.1,86.7,39.7,178.7,17.9
+Brazil-Sul,La Nina,92,96.3,84.7,47.2,172.2,20.6
+Brazil-Sudeste,El Nino,75,94.6,94.5,61.6,126.0,40.0
+Brazil-Sudeste,Neutral,144,93.7,91.9,65.6,123.9,39.8
+Brazil-Sudeste,La Nina,90,93.4,89.7,68.1,119.6,59.9
+Brazil-Norte,El Nino,75,76.7,73.8,48.4,110.9,27.4
+Brazil-Norte,Neutral,143,85.0,79.8,59.8,114.0,44.6
+Brazil-Norte,La Nina,90,97.4,94.8,63.7,131.5,42.0
+Brazil-Nordeste,El Nino,75,60.5,55.3,31.5,95.8,18.2
+Brazil-Nordeste,Neutral,143,66.7,64.8,35.8,100.9,23.3
+Brazil-Nordeste,La Nina,90,71.8,72.4,36.9,110.4,24.5

@@ -1,0 +1,16 @@
+region,comparacion,p_adj,sig,cliffs_d,efecto
+Colombia,El Nino vs Neutral,3.38335533633387e-07,***,-0.437,mediano
+Colombia,El Nino vs La Nina,4.4979975576820805e-17,***,-0.77,GRANDE
+Colombia,Neutral vs La Nina,7.525994326623335e-11,***,-0.517,GRANDE
+Brazil-Sul,El Nino vs Neutral,0.0007376107544697379,***,0.302,pequeno
+Brazil-Sul,El Nino vs La Nina,0.00027231115451178934,***,0.353,mediano
+Brazil-Sul,Neutral vs La Nina,1.0,ns,0.046,despreciable
+Brazil-Sudeste,El Nino vs Neutral,1.0,ns,0.043,despreciable
+Brazil-Sudeste,El Nino vs La Nina,1.0,ns,0.028,despreciable
+Brazil-Sudeste,Neutral vs La Nina,1.0,ns,0.009,despreciable
+Brazil-Norte,El Nino vs Neutral,0.23139835640651085,ns,-0.146,despreciable
+Brazil-Norte,El Nino vs La Nina,3.8901780689768724e-05,***,-0.395,mediano
+Brazil-Norte,Neutral vs La Nina,0.0007335728543064147,***,-0.286,pequeno
+Brazil-Nordeste,El Nino vs Neutral,0.310937188367152,ns,-0.134,despreciable
+Brazil-Nordeste,El Nino vs La Nina,0.017847604377307317,*,-0.249,pequeno
+Brazil-Nordeste,Neutral vs La Nina,0.36920127655268853,ns,-0.12,despreciable
