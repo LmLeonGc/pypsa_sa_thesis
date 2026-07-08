@@ -1,0 +1,6 @@
+,Colombia,Brazil-Sul,Brazil-Sudeste,Brazil-Norte,Brazil-Nordeste
+Colombia,1.0,-0.121,0.044,0.208,0.131
+Brazil-Sul,-0.121,1.0,0.148,-0.195,-0.194
+Brazil-Sudeste,0.044,0.148,1.0,0.367,0.6
+Brazil-Norte,0.208,-0.195,0.367,1.0,0.681
+Brazil-Nordeste,0.131,-0.194,0.6,0.681,1.0

@@ -1,0 +1,6 @@
+region,n_days,p10_threshold,p05,p01,min,mean_when_deficit
+Brazil-Sul,9497,34.1,26.4,16.0,8.2,25.3
+Brazil-Nordeste,9497,32.3,26.8,18.9,11.5,25.8
+Brazil-Norte,9497,51.7,44.3,32.2,18.9,42.6
+Colombia,9497,57.4,50.4,41.6,28.2,49.5
+Brazil-Sudeste,9497,62.2,56.2,46.6,29.1,54.6
