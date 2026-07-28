@@ -1,0 +1,24 @@
+{
+  "confirmed_pairs": [
+    "ARGENTINA - BRAZIL",
+    "ARGENTINA - CHILE",
+    "ARGENTINA - PARAGUAY",
+    "ARGENTINA - URUGUAY",
+    "BRAZIL - URUGUAY",
+    "COLOMBIA - ECUADOR",
+    "ECUADOR - PERU"
+  ],
+  "olade_only": [],
+  "osm_only_real": {
+    "BRAZIL - PARAGUAY": "REAL: Itaipú binational, 500 kV lines 0.1-2.6 km from dam. OLADE gap."
+  },
+  "osm_only_artifacts": {
+    "ARGENTINA - BOLIVIA": "ARTIFACT: 74.3 km AR / 0.6 km BO, 132 kV — line grazes border",
+    "BRAZIL - VENEZUELA": "ARTIFACT: 190.8 km BR / 6.2 km VE — border imprecision",
+    "COLOMBIA - VENEZUELA": "ARTIFACT: asymmetric overlaps (0.3/31.1, 37.2/5.5, 7.2/0.2 km)",
+    "CHILE - PERU": "NOT TRANSMISSION: 66 kV local distribution, Tacna-Arica"
+  },
+  "conclusion": "Andean/Southern Cone partition holds under two independent sources. No block-to-block link found. Bolivia remains isolated. OLADE omits Brazil-Paraguay (Itaipú).",
+  "method": "OSM via Overpass, 25 km border buffers, 23 SA country pairs, 9540 lines retrieved",
+  "accessed": "2026-07-17"
+}

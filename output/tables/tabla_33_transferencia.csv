@@ -1,0 +1,8 @@
+par,n,kV,frecuencia,capacidad_MW,metodo,fuente
+ARGENTINA - BRASIL,2,500,50↔60 Hz,"2,200 (Garabí B2B, 2×1100)",conversora (asíncrona 50/60 Hz),Hitachi Energy
+ARGENTINA - CHILE,1,345,50 Hz,"1,005 (térmico)",térmico (síncrona),Hörsch 2018 / lit.
+ARGENTINA - PARAGUAY,2,"220, 500",50 Hz,"2,222 (térmico)",térmico (síncrona),Hörsch 2018 / lit.
+ARGENTINA - URUGUAY,2,500,50 Hz,"3,460 (térmico)",térmico (síncrona),Hörsch 2018 / lit.
+BRASIL - URUGUAY,1,500,60↔50 Hz,570 (Melo 500 + Rivera 70),conversora (asíncrona 50/60 Hz),FOCEM/UTE
+COLOMBIA - ECUADOR,2,230,60 Hz,984 (térmico),térmico (síncrona),Hörsch 2018 / lit.
+ECUADOR - PERÚ,1,230,60 Hz,492 (térmico),térmico (síncrona),Hörsch 2018 / lit.
