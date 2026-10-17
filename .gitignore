@@ -43,3 +43,7 @@ desktop.ini
 *.toc
 *.bbl
 *.blg
+
+# ERA5 / NetCDF (pesados, se descargan de nuevo con cdsapi)
+*.nc
+*.grib
