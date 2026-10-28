@@ -441,6 +441,26 @@ Uno a la vez, con la predicción escrita antes de correr. Cada uno agrega un ras
 
 **Orden recomendado:** E1 → E2 → E4 (que juntos activan los canales y miden el efecto de la correlación), luego E3 (que aísla el efecto de agrupar turbinas) y finalmente E5.
 
+### 13.0 Arquitectura del código desde E1
+
+El modelo base vive en `src/toy/andes.py` y cada experimento es un notebook que cambia **un solo parámetro** sobre esa base (`toy.params(fuel=...)`). Cada notebook verifica primero que la base reproduce la corrida 2 (costos 3.333,1 / 3.333,1 / 3.066,0 / 3.084,1 MUSD/año); si no coincide, el notebook se detiene. El notebook 10 se mantiene autocontenido como material de aprendizaje.
+
+En los casos agregados, cada planta de gas conserva su país y su costo dentro del nodo fusionado. Con costos iguales (base) esto es equivalente a lo que hacía el notebook 10.
+
+### 13.1 E1 · Costos de gas diferenciados — predicciones registradas (2026-10-28, antes de correr)
+
+Notebook: `notebooks/11_toy_E1_fuel_costs.ipynb`. Cambio: gas PE = 40, CO = 80, EC = 130 USD/MWh.
+
+| # | Predicción | Razonamiento |
+|---|---|---|
+| P1 | La línea se construye (> 0 MW) en `anti` y en `corr` | Diferencial de 90 USD/MWh en la estación seca de Ecuador; $h^* = c_F/90 \approx 172$ h |
+| P2 | En `anti`, flujo PE→EC > EC→PE | El canal gas PE → térmica EC (90 USD/MWh) pesa más que agua EC → gas PE (40) |
+| P3 | `corr` construye más gas nuevo que `anti` y cuesta más | En fase, Perú no tiene gas libre cuando Ecuador lo necesita; gas nuevo PE + línea gana a la térmica EC si corre > ≈ 1.100 h/año |
+| P4 | La línea en `corr` es ≥ 70 % de la de `anti` | En `corr` la línea también transporta el gas nuevo de Perú |
+| P5 | El regalo de agregar > vertimiento evitado × 40 USD/MWh | El nodo fusionado da además gas peruano gratis a Ecuador y no paga línea |
+
+Hipótesis de fondo: **con un canal de valor activo, la correlación deja de ser irrelevante, pero se manifiesta en qué más hay que construir (gas nuevo) y en el costo, no necesariamente en la capacidad de la línea.**
+
 ---
 
 ## 14. Lo que el toy no representa
@@ -488,3 +508,4 @@ print(n.buses_t.marginal_price.describe().round(1))         # distribución de p
 | 2026-10-17 | Diseño del toy y notebook `10_toy_andes.ipynb` |
 | 2026-10-28 | Corrida 1 (script, tres casos). Línea = 0 en `anti` y `corr`; regalo de agregar = 267 MUSD/año. Diagnóstico: cuello de botella de turbinas en Perú y ausencia de diferencial de precios. Predicciones registradas para `agg_corr`. Próximos experimentos E1–E5 |
 | 2026-10-28 | Corrida 2 (notebook, cuatro casos). Predicción de `agg_corr` confirmada (249,0 MUSD/año). Φ se redefine sobre el excedente no absorbible por cuenca (sección 12.1) |
+| 2026-10-28 | Módulo compartido `src/toy/andes.py`. Notebook E1 (`11_toy_E1_fuel_costs.ipynb`) con predicciones P1–P5 registradas antes de correr (sección 13.1) |
