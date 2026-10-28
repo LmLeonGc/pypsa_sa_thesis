@@ -168,16 +168,59 @@ def quiet():
         logging.getLogger(name).setLevel(logging.WARNING)
 
 
-def solve(n):
-    status, condition = n.optimize(solver_name="highs", solver_options={"log_to_console": False})
+def solve(n, extra_functionality=None):
+    """Solve with HiGHS. extra_functionality(n, snapshots) adds custom constraints (e.g. n1_ecuador)."""
+    status, condition = n.optimize(solver_name="highs", solver_options={"log_to_console": False},
+                                   include_objective_constant=False,
+                                   extra_functionality=extra_functionality)
     if status != "ok":
         raise RuntimeError(f"Solver returned {status} / {condition}")
     return n
 
 
-def run_cases(p, cases=CASES):
+def run_cases(p, cases=CASES, extra_functionality=None):
     """Build and solve several cases with the same parameters. Returns {case: network}."""
-    return {case: solve(build(case, p)) for case in cases}
+    return {case: solve(build(case, p), extra_functionality) for case in cases}
+
+
+# ----------------------------------------------------------------------------- custom constraints
+def n1_ecuador(p):
+    """N-1 security for Ecuador: if the EC–PE line trips, Ecuador must still cover its demand.
+
+    For every snapshot t:
+        G_EC_existing + G_EC_new + h_EC,t + L_CO  >=  D_EC
+
+    G_EC_new is a decision variable (new gas capacity), h_EC,t is Ecuador's hydro dispatch at t
+    (a decision variable), L_CO is the Colombia–Ecuador link. Counting only the hydro actually
+    dispatched (not the idle turbine) is conservative: idle turbines may have no water behind them.
+
+    Only applies to the disaggregated cases (there is no EC–PE line to lose when EC and PE are merged).
+    """
+    s = p["system"]
+    rhs = s["EC"]["load"] - s["EC"]["gas"] - p["co_link_mw"]
+
+    def constraint(n, snapshots):
+        if "EC-PE" not in n.links.index:
+            return
+        m = n.model
+        # drop=True removes the 'name' label; otherwise linopy would try to align
+        # 'EC gas new' with 'EC hydro' and warn that the labels do not match.
+        g_new = m["Generator-p_nom"].sel(name="EC gas new", drop=True)
+        h = m["StorageUnit-p_dispatch"].sel(name="EC hydro", drop=True)
+        m.add_constraints(g_new + h >= rhs, name="EC-N-1")
+
+    return constraint
+
+
+def hydro_floor(inflow, reservoir_mwh, w=24.0, tol=0.1):
+    """Highest constant hydro output X that a reservoir can sustain through the year:
+    the largest X such that sum_t w * max(0, X - inflow_t) <= reservoir energy. Bisection."""
+    lo, hi = 0.0, float(np.max(inflow))
+    while hi - lo > tol:
+        mid = (lo + hi) / 2
+        need = w * np.clip(mid - inflow, 0, None).sum()
+        lo, hi = (mid, hi) if need <= reservoir_mwh else (lo, mid)
+    return lo
 
 
 # ----------------------------------------------------------------------------- outputs
