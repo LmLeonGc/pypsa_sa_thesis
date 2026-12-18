@@ -7,8 +7,7 @@ This repository contains the code, data and analysis of the doctoral thesis
 Lina Marcela León Gasca, PhD in Engineering (Doctorado en Ingeniería), Universidad de los Andes, Bogotá, Colombia. ORCID [0009-0001-7082-8036](https://orcid.org/0009-0001-7082-8036).
 
 - Advisor: Prof. Mauricio Sánchez-Silva (Universidad de los Andes)
-- Co-advisor: Dr. Edgar Virgüez
-- Co-supervision in France: Prof. Emilio Bastidas-Arteaga (LaSIE, La Rochelle Université)
+
 
 **Status (December 2026): work in progress.** The candidacy examination was passed in August 2026. The data base and the exploratory analyses are in place. The full expansion model is under construction.
 
